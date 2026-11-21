@@ -3,12 +3,12 @@
 		<RootNamespace>$(MSBuildProjectName.Replace(".Abstractions", "").Replace(".Services", "").Replace(".Tests", "").Replace(".Http", "").Replace(".Core", "").Replace(".Sqlite", "").Replace(".Oracle", "").Replace(".SqlServer", "").Replace(".Postgresql", ""))</RootNamespace>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<DebugType>Full</DebugType>
-		<Version>10.0.14.0</Version>
+		<Version>11.0.0.1</Version>
 		<PackageProjectUrl>https://github.com/kamran65536/KamiSama</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/kamran65536/KamiSama</RepositoryUrl>
 		<Authors>Kamran Fallah</Authors>
 		<Company>-</Company>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<PackageLicenseFile>LICENSE</PackageLicenseFile>
 		<PackageReadmeFile Condition="'$(PackageDocumentationRoot)' != '' and Exists('$(MSBuildProjectDirectory)/$(PackageDocumentationRoot)/index.md')">README.md</PackageReadmeFile>

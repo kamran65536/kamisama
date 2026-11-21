@@ -26,10 +26,23 @@ public record PagedResult<T>(int TotalItemsCount, List<T> Items)
 		=> new(TotalItemsCount, [.. Items.Select(convertFunc)]);
 	/// <summary>
 	/// Asynchronously projects each item to another type while preserving the total item count.
+	/// becareful of using this method when using EFCore DbContext as it is not multithreaded.
 	/// </summary>
-	public virtual async Task<PagedResult<TOtherType>> ConvertToAsync<TOtherType>(Func<T, CancellationToken, Task<TOtherType>> convertFunc, CancellationToken cancellationToken)
+	public virtual async Task<PagedResult<TOtherType>> ParallelConvertToAsync<TOtherType>(Func<T, CancellationToken, Task<TOtherType>> convertFunc, CancellationToken cancellationToken)
 	{
 		var items = await Task.WhenAll(Items.Select(x => convertFunc(x, cancellationToken)));
 		return new PagedResult<TOtherType>(TotalItemsCount, [.. items]);
+	}
+	/// <summary>
+	/// Asynchronously projects each item to another type while preserving the total item count.
+	/// </summary>
+	public virtual async Task<PagedResult<TOtherType>> ConvertToAsync<TOtherType>(Func<T, CancellationToken, Task<TOtherType>> convertFunc, CancellationToken cancellationToken)
+	{
+		var list = new List<TOtherType>();
+
+		foreach (var item in Items)
+			list.Add(await convertFunc(item, cancellationToken));
+
+		return new PagedResult<TOtherType>(TotalItemsCount, list);
 	}
 }

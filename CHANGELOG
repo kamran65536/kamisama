@@ -1,3 +1,8 @@
+1405-08-23 11/14/2026 v11.0.0.1
+- upgraded to .net 
+- package dependencies are updated
+- bug fix: KamiSama.Commons.Paging.PagedResult:ConvertToAsync is now not parallel to avoid efcore multithread race.
+   if you still need the parallel conversion you cam use ParallelConvertToAsync
 1405-08-17 11/08/2026 v10.0.14
 - package update
 1405-07-30 10/22/2026 v10.0.13.1
