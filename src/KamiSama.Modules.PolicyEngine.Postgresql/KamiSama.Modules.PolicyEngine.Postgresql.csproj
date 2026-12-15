@@ -11,8 +11,8 @@
 	<ItemGroup>
 		<ProjectReference Include="..\KamiSama.Modules.PolicyEngine.Core\KamiSama.Modules.PolicyEngine.Core.csproj" />
 		<ProjectReference Include="..\Repositories.EntityFrameworkCore.Postgresql\KamiSama.Repositories.EntityFrameworkCore.Postgresql.csproj" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" NoWarn="NU1608" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" NoWarn="NU1608" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.0" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.1" NoWarn="NU1608" />
 	</ItemGroup>
 </Project>

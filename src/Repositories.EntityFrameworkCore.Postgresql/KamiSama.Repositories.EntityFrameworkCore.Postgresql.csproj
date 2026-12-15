@@ -10,9 +10,9 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Repositories.EntityFrameworkCore\KamiSama.Repositories.EntityFrameworkCore.csproj" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" NoWarn="NU1608" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" NoWarn="NU1608" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.0" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" NoWarn="NU1608" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="11.0.1" NoWarn="NU1608" />
 		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
 	</ItemGroup>
 </Project>

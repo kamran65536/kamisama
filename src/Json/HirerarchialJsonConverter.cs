@@ -16,7 +16,7 @@ namespace KamiSama.Extensions.Json
 		/// <summary>
 		/// map from discriminator key value to child type
 		/// </summary>
-		internal static readonly Dictionary<string, Type> typeMap = new(StringComparer.InvariantCultureIgnoreCase);
+		internal static readonly Dictionary<string, Type> typeMap = [with(StringComparer.InvariantCultureIgnoreCase)];
 		/// <summary>
 		/// Associates a discriminator value with the derived type <typeparamref name="TChild"/>.
 		/// </summary>
