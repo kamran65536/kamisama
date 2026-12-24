@@ -8,7 +8,7 @@ internal sealed class ListItemNamesClient(HttpClient client) : IListItemNames
     public async Task<PagedResult<ItemNameListItemDto>> ListAsync(ItemNameSearchModel searchModel, CancellationToken cancellationToken)
     {
         // TODO(ai): Serialize all search and ordering fields into the query string.
-        var url = $"api/ServiceCategoryToken?page={searchModel.Page}&pageSize={searchModel.PageSize}";
+        var url = $"api/ResourceRouteToken?page={searchModel.Page}&pageSize={searchModel.PageSize}";
         return (await client.GetFromJsonAsync<PagedResult<ItemNameListItemDto>>(url, cancellationToken))!;
     }
 }

@@ -278,11 +278,13 @@ dotnet new kamisama-panel-crud -n Product -o . \
 | --- | --- | --- | --- |
 | `--Solution` | string | Required | Solution prefix. |
 | `--Panel` | string | Required | Server/panel segment. |
-| `--ServiceCategory` | string | Required | Contract, service, client, and controller category. |
+| `--ServiceCategory` | string | Required | Resource name used for contracts, services, clients, and the controller. |
 | `--PageCategory` | string | Required | Blazor page folder/category. |
 | `--KeyType` | string | `Guid` | Panel DTO key type. |
 
-The scaffold spans the panel's Abstractions, Core, Server, and Client projects. It creates panel-owned DTOs/contracts, orchestration stubs, controller, HTTP clients, and List/Details/Save pages without leaking bounded-context DTOs into the panel boundary.
+The scaffold spans the panel's Abstractions, Core, Server, and Client projects. It creates panel-owned DTOs/contracts, orchestration stubs, a controller, HTTP clients, and List/Details/Save pages without leaking bounded-context DTOs into the panel boundary.
+
+Run the template once per resource with a distinct `--ServiceCategory`. For example, `Products` generates `ProductsController` with the route prefix `api/products`. The generated HTTP clients use the same prefix.
 
 ### Aspire Local (`kamisama-aspire-local`)
 
