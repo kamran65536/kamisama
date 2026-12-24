@@ -42,7 +42,7 @@ See [Design a Bounded Context DbContext](references/orchestrated-context-tools.m
 
 Keep questions brief and bounded. Prefer a numbered list with one property per line.
 
-Ask for optional properties only when they materially affect the output, such as `UseProps`, `PropsPath`, provider choice, client project generation, or included skills. Bootstrap wiring is a compatibility option for the structure scheduled for deprecation.
+Ask for optional properties only when they materially affect the output, such as `UseProps`, `PropsPath`, provider choice, or client project generation. Bootstrap wiring is a compatibility option for the structure scheduled for deprecation.
 
 Do not overexplain architecture. Mention a boundary only when it changes the command choice or prevents a requested dependency, such as:
 
@@ -80,13 +80,11 @@ For "I want a solution named mahestan", ask for:
 
 1. `CreateSolutionDirectory`? default `false`
 2. Use `props.xml`? default `false`
-3. Include `kamisama-libraries` skill? default `true`
-4. Include `kamisama-solution-designer` skill? default `true`
 
 Then preview:
 
 ```powershell
-dotnet new kamisama-solution -n Mahestan --CreateSolutionDirectory <true|false> --UseProps <true|false> --IncludeKamiSamaLibrariesSkill <true|false> --IncludeSolutionDesignerSkill <true|false>
+dotnet new kamisama-solution -n Mahestan --CreateSolutionDirectory <true|false> --UseProps <true|false>
 ```
 
 For "add PostgreSQL support for notifications", ask for:
