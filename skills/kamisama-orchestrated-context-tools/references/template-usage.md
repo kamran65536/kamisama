@@ -9,8 +9,6 @@ The `kamisama-bootstrap` template and Bootstrap project structure will be deprec
 - To create a new KamiSama solution, use `kamisama-solution`, which has these configurations:
   - `CreateSolutionDirectory`: Creates a directory named after the solution instead of generating directly in the selected location. Possible values: `true`, `false`. Default: `false`.
   - `UseProps`: Creates an opt-in shared `props.xml` file at the solution root. Possible values: `true`, `false`. Default: `false`.
-  - `IncludeKamiSamaLibrariesSkill`: Packages the KamiSama public API guidance under `.agents/skills/kamisama-libraries/`. Possible values: `true`, `false`. Default: `true`.
-  - `IncludeSolutionDesignerSkill`: Packages the modular YAML solution-design guidance under `.agents/skills/kamisama-solution-designer/`. Possible values: `true`, `false`. Default: `true`.
 
 ## Project Templates
 
