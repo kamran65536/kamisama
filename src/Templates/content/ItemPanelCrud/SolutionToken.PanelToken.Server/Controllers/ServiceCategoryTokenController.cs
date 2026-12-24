@@ -6,7 +6,7 @@ namespace SolutionToken.PanelToken.Controllers;
 
 [ApiController]
 [Authorize]
-[Route("api/ServiceCategoryToken")]
+[Route("api/ResourceRouteToken")]
 public sealed class ServiceCategoryTokenController(
     IAddItemName add,
     IUpdateItemName update,

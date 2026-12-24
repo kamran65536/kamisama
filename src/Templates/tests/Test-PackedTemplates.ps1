@@ -149,7 +149,7 @@ function Assert-NoTemplateTokens {
         [string] $Path
     )
 
-    $tokens = 'SolutionToken|ContextToken|ServerToken|PanelToken|ServiceCategoryToken|PageCategoryToken|NamespaceToken|ItemName|KeyTypeToken|ProviderToken|PropsPathToken|CoreProjectPathToken|BootstrapProjectPathToken'
+    $tokens = 'SolutionToken|ContextToken|ServerToken|PanelToken|ServiceCategoryToken|ResourceRouteToken|PageCategoryToken|NamespaceToken|ItemName|KeyTypeToken|ProviderToken|PropsPathToken|CoreProjectPathToken|BootstrapProjectPathToken'
     foreach ($file in Get-ChildItem -LiteralPath $Path -File -Recurse) {
         if ([System.IO.File]::ReadAllText($file.FullName) -match $tokens) {
             throw "Generated file '$($file.FullName)' contains an unresolved template token."
@@ -400,8 +400,25 @@ function Test-PanelCrudCase {
 
     Assert-Path -Path (Join-Path $outputPath 'Validation.Admin.Abstractions/Services/Products/Dtos.cs')
     Assert-Path -Path (Join-Path $outputPath 'Validation.Admin.Core/Services/Products/AddProductService.cs')
-    Assert-Path -Path (Join-Path $outputPath 'Validation.Admin.Server/Controllers/ProductsController.cs')
     Assert-Path -Path (Join-Path $outputPath 'Validation.Admin.Client/Pages/Catalog/Products/List.razor')
+    Invoke-Template -ShortName 'kamisama-panel-crud' -Name 'PurchaseOrder' -OutputPath $outputPath -Arguments @(
+        '--Solution', 'Validation',
+        '--Panel', 'Admin',
+        '--ServiceCategory', 'PurchaseOrders',
+        '--PageCategory', 'Catalog'
+    )
+
+    foreach ($category in @('Products', 'PurchaseOrders')) {
+        $route = $category.ToLowerInvariant()
+        $controller = Join-Path $outputPath "Validation.Admin.Server/Controllers/${category}Controller.cs"
+        Assert-FileContains -Path $controller -Pattern "(?-i:\[Route\(`"api/$route`"\)\])"
+
+        $clientFolder = Join-Path $outputPath "Validation.Admin.Client/Services/$category"
+        foreach ($client in Get-ChildItem -LiteralPath $clientFolder -Filter '*Client.cs' -File) {
+            Assert-FileContains -Path $client.FullName -Pattern "(?-i:api/$route)(?=[/`"?])"
+        }
+    }
+
     Assert-NoTemplateTokens -Path $outputPath
 }
 

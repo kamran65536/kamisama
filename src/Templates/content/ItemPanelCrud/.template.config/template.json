@@ -12,6 +12,7 @@
     "Solution": { "type": "parameter", "dataType": "string", "isRequired": true, "replaces": "SolutionToken", "fileRename": "SolutionToken" },
     "Panel": { "type": "parameter", "dataType": "string", "isRequired": true, "replaces": "PanelToken", "fileRename": "PanelToken" },
     "ServiceCategory": { "type": "parameter", "dataType": "string", "isRequired": true, "replaces": "ServiceCategoryToken", "fileRename": "ServiceCategoryToken" },
+    "ResourceRoute": { "type": "generated", "generator": "casing", "parameters": { "source": "ServiceCategory", "toLower": true }, "replaces": "ResourceRouteToken" },
     "PageCategory": { "type": "parameter", "dataType": "string", "isRequired": true, "replaces": "PageCategoryToken", "fileRename": "PageCategoryToken" },
     "KeyType": { "type": "parameter", "dataType": "string", "defaultValue": "Guid", "replaces": "KeyTypeToken" }
   }
