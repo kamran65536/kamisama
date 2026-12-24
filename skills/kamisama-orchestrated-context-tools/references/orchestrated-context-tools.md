@@ -83,6 +83,28 @@ Contains exposed orchestration data types, DTOs, and service contracts. Used by 
 
 No BC may interact with or reference another BC, including the other BC's Abstractions project. Cross-BC coordination must go through `XPanel.Core`. Repository interfaces and implementations remain internal to `BC.Core`; external orchestration uses BC services. BC Core remains unaware of provider implementations.
 
+## Design a Bounded Context DbContext
+
+### DbContext
+
+Keep the context provider-neutral in Core and expose a named `DbSet<TEntity>` for each persisted entity. Choose a set name that works as the table name by convention. Keep provider registration in the provider project and compose it in Server.
+
+### Repository Design
+
+Keep repository interfaces and implementations internal to Core. Use the KamiSama generic repository for common operations and query named `DbSet` properties from custom repositories.
+
+### Entity Design
+
+Use conventional names such as `Id` for keys and `SessionId` for a foreign key associated with a `Session` navigation. Use nullable reference types to express required and optional relationships. Pair reference and collection navigations for one-to-many relationships and pair collection navigations for many-to-many relationships. Use a single navigation when only one direction is needed. For example, an edited transcript segment can reference its preserved original through a nullable `OriginalSegment` navigation. EF Core can infer the shadow `OriginalSegmentId` foreign key.
+
+Rely on conventional value generation for generated keys. Use supported mapping attributes such as `[Index]` or `[InverseProperty]` when they express a required index or disambiguate a navigation that EF Core cannot infer. Omit attributes that duplicate a convention.
+
+### Configuration Design
+
+Use a dedicated `IEntityTypeConfiguration<TEntity>` class in `Repositories/Configuration` only for a required rule that conventions and attributes cannot express. Register configuration classes in `OnModelCreating` with `modelBuilder.ApplyConfigurationsFromAssembly(typeof(BoundedContextDbContext).Assembly)`. The provider-neutral context type points provider subclasses at the Core assembly. Keep per-entity Fluent API rules in the configuration classes.
+
+When refactoring, inspect the EF model and provider-generated schema for changes in table names, relationship cardinality, foreign keys, indexes, key generation, and delete behavior.
+
 ## Solution.Initialization.Server
 
 This is the solution's one-time database initialization service. It contains database initializers and runs them to initialize the databases, then completes. It is a separate executable responsibility from panels and their request-serving services.

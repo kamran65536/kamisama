@@ -29,6 +29,15 @@ For ordinary requests, do not create files, edit files, or run commands. Instead
 
 Execute commands only when the user explicitly authorizes execution in the current turn.
 
+## EF Core Persistence Design
+
+- **DbContext.** Keep it provider-neutral in Core. Expose a named `DbSet<TEntity>` for each persisted entity in the bounded context. Let EF Core use the set name for the table by convention.
+- **Repositories.** Keep interfaces and implementations internal to Core. Use the KamiSama generic repository for common operations and access named `DbSet` properties for custom queries.
+- **Entities.** Start with conventional key and foreign-key names, nullable reference types, and a single navigation when only one direction is needed. Add an inverse navigation when the model needs it. Keep navigations virtual when using lazy-loading proxies. Let EF Core infer generated keys, relationships, and names. Use supported mapping attributes only to express a requirement the conventions cannot infer.
+- **Configuration.** Use a dedicated `IEntityTypeConfiguration<TEntity>` under `Repositories/Configuration` only when conventions and mapping attributes cannot express a required rule. In `OnModelCreating`, use `ApplyConfigurationsFromAssembly(typeof(BoundedContextDbContext).Assembly)` to register configuration classes. Put the mapping rules in those classes.
+
+See [Design a Bounded Context DbContext](references/orchestrated-context-tools.md#design-a-bounded-context-dbcontext).
+
 ## Question Style
 
 Keep questions brief and bounded. Prefer a numbered list with one property per line.
