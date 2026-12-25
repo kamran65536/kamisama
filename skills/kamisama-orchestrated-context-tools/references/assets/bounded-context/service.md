@@ -31,4 +31,4 @@ internal static class ItemMappings
 
 ## CRUD feature bases
 
-Derive add, update, delete, find-by-ID, and list features separately from the corresponding standalone KamiSama bases. For example, use `GenericAddFeature`, `GenericUpdateFeature`, `GenericDeleteFeature`, `GenericFindByIdFeature`, and `GenericListFeature` where those are the names in the installed version. Do not use `FeatureDefinitionBase` or its nested bases. Review template output for this pattern before accepting it.
+Derive add, update, delete, find-by-ID, and list features separately from the corresponding standalone KamiSama bases. For example, use `GenericAddFeature`, `GenericUpdateFeature`, `GenericDeleteFeature`, `GenericFindByIdFeature`, and `GenericListFeature` where those are the names in the installed version. Do not use `FeatureDefinitionBase` or its nested bases.
