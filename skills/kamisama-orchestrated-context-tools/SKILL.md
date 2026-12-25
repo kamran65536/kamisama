@@ -1,6 +1,6 @@
 ---
 name: kamisama-orchestrated-context-tools
-description: Use when Codex needs to translate plain-language KamiSama solution, bounded-context, provider, server, CRUD, feature, panel, entity, or template requests into brief questions and previewed dotnet new kamisama-* commands without executing them unless explicitly authorized.
+description: Plan or implement authorized KamiSama scaffolding and integration, including API controllers, bounded-context modules, and database provider registration.
 ---
 
 # KamiSama Orchestrated Context Tools
@@ -11,8 +11,9 @@ Translate the user's plain request into KamiSama template usage and architecture
 
 Before answering a KamiSama template or orchestration request, read:
 
-- [references/orchestrated-context-tools.md](references/orchestrated-context-tools.md) for solution structure and architectural boundaries.
-- [references/template-usage.md](references/template-usage.md) for template names, parameters, required values, and defaults.
+- [references/structure.md](references/structure.md) for the solution layout and the sample paths for each file. Read the relevant sample before editing.
+- [Design Principles](references/design-principles.md) for service flow, bounded-context boundaries and [shared service contracts](references/design-principles.md#shared-service-contracts).
+- For operation-specific contracts, see [bounded contexts](references/assets/bounded-context/features.md), [orchestration](references/assets/server/features.md) or [external services](references/assets/externals/features.md).
 
 Treat those references as the source of truth. Do not invent templates, parameters, project dependency rules, or architectural exceptions beyond what they state.
 
@@ -20,14 +21,21 @@ Treat those references as the source of truth. Do not invent templates, paramete
 
 For ordinary requests, do not create files, edit files, or run commands. Instead:
 
-1. Identify the matching `dotnet new kamisama-*` template or templates.
+1. Identify the matching `dotnet new kamisama-*` templates and the integration edits the request requires. For an existing controller or module, start with the checked-in contracts and registration code.
 2. Infer obvious names from the conversation, using PascalCase for C# solution, context, server, panel, category, and type names.
 3. Ask only for missing required values and important options that affect generated structure.
 4. Include defaults inline when the reference defines them.
-5. Show the exact command or commands that would be run.
+5. Show the exact scaffold commands when a template is applicable. For source edits, describe the controller, module, or host registration changes.
 6. Stop and wait.
 
 Execute commands only when the user explicitly authorizes execution in the current turn.
+
+## Integration Requests
+
+- **API controllers.** Put a separate controller for each API resource in Server. Give each controller its resource route prefix and keep action routes relative to it. See [Add an API Controller](references/assets/server/controller.md#add-an-api-controller). Each action delegates directly to its orchestration service. Return the service value or task. Register the KamiSama Chassis ProblemDetails filter with `UseResourceLocalizer<Resources>()` and use the Server's Abstractions project for `Properties/Resources.resx`.
+- **Service and feature contracts.** Give each orchestration interface and implementation one operation. Resolve the current user inside orchestration with KamiSama Identity. Derive each CRUD feature from its standalone KamiSama base. Use arrays for inputs and DTO properties, and a dedicated search model with `PagedResult<T>` for results that contain multiple items. Never use `IAsyncEnumerable<T>`.
+- **New module.** Define a named `WebModule` and an `AddXModule` extension for `ExtendedWebApplicationBuilder`. Bind typed options from the module's configuration section when the module has settings.
+- **Database configuration.** Keep the context registration provider-neutral in Core. Implement the provider extension in the provider project and pass it to the module from Server. Read the [module](references/assets/bounded-context/webmodule.md), [provider](references/assets/provider-dbcontext.md) and [host registration](references/assets/server/apiserver-program.md#database-configuration) examples before editing.
 
 ## EF Core Persistence Design
 
@@ -36,7 +44,7 @@ Execute commands only when the user explicitly authorizes execution in the curre
 - **Entities.** Start with conventional key and foreign-key names, nullable reference types, and a single navigation when only one direction is needed. Add an inverse navigation when the model needs it. Keep navigations virtual when using lazy-loading proxies. Let EF Core infer generated keys, relationships, and names. Use supported mapping attributes only to express a requirement the conventions cannot infer.
 - **Configuration.** Use a dedicated `IEntityTypeConfiguration<TEntity>` under `Repositories/Configuration` only when conventions and mapping attributes cannot express a required rule. In `OnModelCreating`, use `ApplyConfigurationsFromAssembly(typeof(BoundedContextDbContext).Assembly)` to register configuration classes. Put the mapping rules in those classes.
 
-See [Design a Bounded Context DbContext](references/orchestrated-context-tools.md#design-a-bounded-context-dbcontext).
+See [DbContext](references/assets/bounded-context/dbcontext.md), [repositories](references/assets/bounded-context/repository-implementation.md), [entities](references/assets/bounded-context/entity.md) and [EF Core configuration](references/assets/bounded-context/efcore-configuration.md).
 
 ## Question Style
 
@@ -56,7 +64,7 @@ Do not overexplain architecture. Mention a boundary only when it changes the com
 
 Render command previews as PowerShell blocks.
 
-Use template names from the reference:
+Use these template names:
 
 - `kamisama-solution`
 - `kamisama-bootstrap` (will be deprecated, together with the Bootstrap project structure)
@@ -76,7 +84,7 @@ If several templates are needed, show them in the likely execution order. Do not
 
 ## Examples
 
-For "I want a solution named mahestan", ask for:
+For "I want a solution named example", ask for:
 
 1. `CreateSolutionDirectory`? default `false`
 2. Use `props.xml`? default `false`
@@ -84,7 +92,7 @@ For "I want a solution named mahestan", ask for:
 Then preview:
 
 ```powershell
-dotnet new kamisama-solution -n Mahestan --CreateSolutionDirectory <true|false> --UseProps <true|false>
+dotnet new kamisama-solution -n Example --CreateSolutionDirectory <true|false> --UseProps <true|false>
 ```
 
 For "add PostgreSQL support for notifications", ask for:
