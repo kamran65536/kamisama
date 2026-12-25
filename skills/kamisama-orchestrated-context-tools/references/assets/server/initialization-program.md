@@ -27,4 +27,4 @@ await scope.ServiceProvider.GetRequiredService<LocationsInitializer>()
     .InitializeAsync(locationsOptions, CancellationToken.None);
 ```
 
-No dedicated initialization template or new template parameter is established by this document. Do not invent one or claim that an existing template already generates this structure.
+Create the initialization project directly when requested.
